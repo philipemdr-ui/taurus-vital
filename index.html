@@ -67,6 +67,110 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(25px,6.4vw,32px);lin
 </style>
 </head>
 <body>
+<!-- ============ QUIZ (antes da oferta) ============ -->
+<style>
+#tq{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#E9DEC6;font-family:'Nunito Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  background:radial-gradient(ellipse 80% 45% at 50% -8%,rgba(232,190,110,.22),transparent 60%),#070604}
+#tq *{box-sizing:border-box}
+#tq .tq-in{max-width:540px;margin:0 auto;padding:18px 18px 34px;min-height:100%;display:flex;flex-direction:column}
+#tq .tq-top{display:flex;align-items:center;gap:12px}
+#tq .tq-back{width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,190,110,.35);background:rgba(232,190,110,.08);color:#F6D98F;font-size:20px;cursor:pointer;visibility:hidden;flex-shrink:0}
+#tq .tq-back.tq-on{visibility:visible}
+#tq .tq-bar{flex:1;height:6px;border-radius:99px;background:rgba(232,190,110,.15);overflow:hidden}
+#tq .tq-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88a3c,#F6D98F);border-radius:99px;transition:width .4s ease}
+#tq .tq-cnt{font-size:13px;font-weight:600;color:#E8BE6E;min-width:34px;text-align:right}
+#tq .tq-tag{align-self:center;margin:26px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:#F6D98F;border:1px solid rgba(232,190,110,.42);border-radius:99px;padding:6px 12px;text-transform:uppercase}
+#tq h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,6.6vw,31px);line-height:1.2;font-weight:700;text-align:center;margin:12px 0 8px;letter-spacing:-.3px}
+#tq .tq-sub{text-align:center;color:#A8987A;font-size:15.5px;margin:0 0 22px}
+#tq .tq-opts{display:grid;gap:12px}
+#tq .tq-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:17px 16px;border-radius:14px;border:1.5px solid rgba(232,190,110,.22);background:#110E09;color:#E9DEC6;font:600 17px/1.3 'Nunito Sans',system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+#tq .tq-opt:hover{border-color:#E8BE6E}
+#tq .tq-opt:active{transform:scale(.985)}
+#tq .tq-opt.tq-sel{border-color:#E8BE6E;background:rgba(232,190,110,.14)}
+#tq .tq-opt .tq-e{font-size:22px;width:28px;text-align:center;flex-shrink:0}
+#tq .tq-step{animation:tqIn .35s ease}
+@keyframes tqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#tq .tq-load{text-align:center;margin-top:60px}
+#tq .tq-ring{width:60px;height:60px;margin:0 auto 18px;border-radius:50%;border:4px solid rgba(232,190,110,.15);border-top-color:#E8BE6E;animation:tqS 1s linear infinite}
+@keyframes tqS{to{transform:rotate(360deg)}}
+#tq .tq-load p{color:#cfc8b8}
+#tq .tq-res{margin-top:20px;border:1px solid rgba(232,190,110,.42);border-radius:20px;background:#110E09;padding:22px 18px}
+#tq .tq-res h3{font-family:'Playfair Display',Georgia,serif;font-size:23px;line-height:1.25;margin:0 0 8px;text-align:center}
+#tq .tq-res .tq-lead{color:#cfc8b8;font-size:15.5px;text-align:center;margin:0 0 18px}
+#tq .tq-tl{position:relative;margin:0 0 18px;padding-left:22px;border-left:2px solid rgba(232,190,110,.35)}
+#tq .tq-tl .tq-s{position:relative;margin:0 0 14px}
+#tq .tq-tl .tq-s:last-child{margin:0}
+#tq .tq-tl .tq-s::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:#E8BE6E;box-shadow:0 0 0 4px rgba(232,190,110,.18)}
+#tq .tq-tl .tq-s>b{display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#F6D98F}
+#tq .tq-tl span b{color:#F6D98F}
+#tq .tq-tl span{display:block;font-size:15.5px;line-height:1.45;color:#E9DEC6;margin-top:2px}
+#tq .tq-ben{display:grid;gap:8px;margin:0 0 20px}
+#tq .tq-ben div{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#e6e1d5}
+#tq .tq-ben i{font-style:normal;color:#E8BE6E;font-weight:700}
+#tq .tq-go{display:block;width:100%;border:0;cursor:pointer;padding:18px 16px;border-radius:12px;background:linear-gradient(180deg,#F6D98F,#b88a3c);color:#120d03;font:800 18px/1.2 'Nunito Sans',system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 14px 30px -12px rgba(232,190,110,.7)}
+#tq .tq-note{font-size:12.5px;color:#7a6c55;margin:14px 0 0;text-align:center;line-height:1.5}
+#tq .tq-foot{margin-top:auto;padding-top:26px;text-align:center;font-size:12px;color:#7a6c55}
+@media (prefers-reduced-motion:reduce){#tq .tq-step{animation:none}}
+html.tq-lock,html.tq-lock body{overflow:hidden!important}
+</style>
+<div id="tq" role="dialog" aria-modal="true" aria-label="Quick questions"><div class="tq-in">
+  <div class="tq-top"><button type="button" class="tq-back" id="tqBack" aria-label="Previous question">‹</button><div class="tq-bar"><i id="tqBar"></i></div><div class="tq-cnt" id="tqCnt">1/4</div></div>
+  <div id="tqBody"></div>
+  <p class="tq-foot">4 quick questions · less than 30 seconds</p>
+</div></div>
+<script>
+(function(){
+  var Q=[
+    {q:"How often do you check your blood pressure at home?",s:"There's no wrong answer.",o:[["📈","Regularly"],["🔄","Sometimes"],["❔","Rarely or never"]]},
+    {q:"How do you keep track of your readings today?",s:"Most people rely on memory, and forget.",o:[["📝","On paper or in a notebook"],["🧠","I try to remember them"],["🚫","I don't keep track"]]},
+    {q:"Do you take medication you'd like to log in one place?",s:"Dates, times and doses, all organized.",o:[["💊","Yes, every day"],["🗓️","Sometimes"],["➖","No"]]},
+    {q:"What would help you most right now?",s:"Pick the one that matters most.",o:[["🧭","Knowing exactly what to do each day"],["📊","Seeing my progress clearly"],["📱","Having everything in one app"]]}
+  ];
+  var A=[],i=0,root=document.documentElement,box=document.getElementById("tqBody"),bar=document.getElementById("tqBar"),cnt=document.getElementById("tqCnt"),back=document.getElementById("tqBack");
+  function px(n,o){try{if(window.fbq)fbq("trackCustom",n,o||{});}catch(e){}}
+  function draw(){
+    var q=Q[i];bar.style.width=(i/Q.length*100)+"%";cnt.textContent=(i+1)+"/"+Q.length;back.classList.toggle("tq-on",i>0);
+    var h='<div class="tq-step"><div style="text-align:center"><span class="tq-tag">Before you continue</span></div><h2>'+q.q+'</h2><p class="tq-sub">'+q.s+'</p><div class="tq-opts">';
+    q.o.forEach(function(o,n){h+='<button type="button" class="tq-opt'+(A[i]===n?' tq-sel':'')+'" data-n="'+n+'"><span class="tq-e">'+o[0]+'</span><span>'+o[1]+'</span></button>';});
+    box.innerHTML=h+'</div></div>';
+    [].forEach.call(box.querySelectorAll(".tq-opt"),function(b){b.onclick=function(){A[i]=+b.getAttribute("data-n");b.classList.add("tq-sel");if(i===0)px("QuizStart");setTimeout(function(){if(i<Q.length-1){i++;draw();}else load();},250);};});
+    document.getElementById("tq").scrollTop=0;
+  }
+  back.onclick=function(){if(i>0){i--;draw();}};
+  function load(){
+    bar.style.width="100%";cnt.textContent="✓";back.classList.remove("tq-on");
+    box.innerHTML='<div class="tq-step tq-load"><div class="tq-ring"></div><p id="tqL">Analyzing your answers…</p></div>';
+    setTimeout(function(){var l=document.getElementById("tqL");if(l)l.textContent="Preparing your 21-day plan…";},1000);
+    setTimeout(result,2000);
+  }
+  function result(){
+    var noTrack=A[1]!==0,meds=A[2]!==2,goal=A[3];
+    var title=["A clear plan for every day. Here it is.","See your progress clearly. Here is how.","Everything in one app. Here is what you get."][goal]||"Here is your Taurus Vital plan.";
+    var h='<div class="tq-step tq-res"><h3>'+title+'</h3>'
+      +'<p class="tq-lead">Taurus Vital guides you for <b>21 days</b>. From the very first week, you get a clear view of your readings, instead of scattered notes'+(noTrack?' or memory':'')+'.</p>'
+      +'<div class="tq-tl">'
+      +'<div class="tq-s"><b>Days 1–7 · Adaptation</b><span>Set up your routine and log your first readings. <b>Day 7:</b> your first report, your baseline.</span></div>'
+      +'<div class="tq-s"><b>Days 8–14 · Intensification</b><span>Keep the daily ritual and watch your individual trends appear. <b>Day 14:</b> second report.</span></div>'
+      +'<div class="tq-s"><b>Days 15–21 · Consolidation</b><span>Stay consistent. <b>Day 21:</b> a full review of your journey, easy to show your doctor.</span></div>'
+      +'</div>'
+      +'<div class="tq-ben">'
+      +'<div><i>✓</i><span>A daily protocol: you always know what to do today</span></div>'
+      +'<div><i>✓</i><span>Blood pressure readings before and after, in seconds</span></div>'
+      +(meds?'<div><i>✓</i><span>Your medication log, organized by day and time</span></div>':'')
+      +'<div><i>✓</i><span>Health dashboard: averages, chart, consistency and history</span></div>'
+      +'<div><i>✓</i><span>Reports on days 7, 14 and 21 to follow your progress</span></div>'
+      +'</div>'
+      +'<button type="button" class="tq-go" id="tqGo">SEE MY TAURUS VITAL OFFER ↓</button>'
+      +'<p class="tq-note">Taurus Vital helps you organize and track. It does not replace medical care. Never change or stop a medication without talking to your doctor.</p></div>';
+    box.innerHTML=h;document.getElementById("tqGo").onclick=finish;
+    px("QuizComplete",{goal:goal});
+  }
+  function finish(){var g=document.getElementById("tq");if(g)g.remove();root.classList.remove("tq-lock");window.scrollTo(0,0);}
+  root.classList.add("tq-lock");draw();
+})();
+</script>
+<!-- ============ FIM DO QUIZ ============ -->
+
 <div class="wrap">
   <header><b>TAURUS VITAL</b><div class="lang">EN</div></header>
 
